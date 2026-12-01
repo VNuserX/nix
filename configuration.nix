@@ -38,24 +38,24 @@
     BraveWalletDisabled = true;
 
     # 2. Disable AI & Built-in Services
-    BraveAIChatEnabled = false;       # Disables Brave Leo AI
-    BraveVPNDisabled = true;          # Disables Brave VPN integration & promotions
-    TorDisabled = true;               # Disables Tor private windows
-    BraveNewsDisabled = true;         # Disables Brave News feed
-    BraveTalkDisabled = true;         # Disables Brave Talk WebRTC service
+    BraveAIChatEnabled = false;
+    BraveVPNDisabled = true;
+    TorDisabled = true;
+    BraveNewsDisabled = true;
+    BraveTalkDisabled = true;
     BraveSpeedreaderEnabled = false;
 
     # 3. Strip Telemetry & Background Pings
-    BraveP3AEnabled = false;          # Privacy-Preserving Product Analytics
-    BraveStatsPingEnabled = false;    # Daily active user ping
-    BraveWebDiscoveryEnabled = false; # Search query collection
-    MetricsReportingEnabled = false;  # Chromium crash/metrics reports
+    BraveP3AEnabled = false;
+    BraveStatsPingEnabled = false;
+    BraveWebDiscoveryEnabled = false;
+    MetricsReportingEnabled = false;
     FeedbackSurveysEnabled = false;
 
     # 4. Browser Cleanliness & Modern Autofill Blocking
-    PasswordManagerEnabled = true;   # Prevents saving passwords (for KeePassXC)
-    BackgroundModeEnabled = false;    # Prevents lingering in RAM when closed
-    AutofillSettings = [              # Modern replacement for legacy autofill flags
+    PasswordManagerEnabled = true;
+    BackgroundModeEnabled = false;
+    AutofillSettings = [
       {
         url_pattern = "*";
         blocked_types = [
@@ -68,7 +68,6 @@
     ];
   };
 
-  # Enable XDG Desktop Portals for Wayland / Sway (required for file dialogs, keyring & screensharing)
   xdg.portal = {
     enable = true;
     wlr.enable = true;
@@ -79,7 +78,6 @@
     config.common.default = [ "gtk" ];
   };
 
-  # Force native Wayland & Intel iHD VA-API driver
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     LIBVA_DRIVER_NAME = "iHD";
@@ -96,7 +94,6 @@
     fzf.enablePreviews = true;
    
     sway.enable = true;
-    # sway.autologin = true;
     
     pipewire.enable = true;
     pipewire.pulse = true;
@@ -109,10 +106,8 @@
 
   environment.variables.GTK_THEME = "Adwaita:dark";
 
-  # Virtualization
   virtualisation.docker.enable = true;
 
-  # Security & Bluetooth
   security.rtkit.enable = true;
 
   hardware.bluetooth = {
@@ -129,20 +124,18 @@
     };
   };
 
-  # Hardware Graphics Acceleration (Intel)
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
     extraPackages = with pkgs; [
-      intel-media-driver   # Hardware VA-API decoding (Broadwell / Gen 8+)
-      libva-utils          # Provides vainfo for diagnostics
-      vpl-gpu-rt           # OneVPL runtime for Intel Quick Sync
+      intel-media-driver
+      libva-utils
+      vpl-gpu-rt
     ];
   };
 
   nixpkgs.config.allowUnfree = true;
 
-  # Shell Shebang & Dynamic Linking Fixes for Mason / LSPs
   services.envfs.enable = true;
 
   programs.nix-ld = {
@@ -156,7 +149,6 @@
     ];
   };
 
-  # Cron Jobs (using absolute paths since cron does not expand $HOME)
   services.cron = {
     enable = true;
     systemCronJobs = [
@@ -165,21 +157,17 @@
     ];
   };
 
-  # Blueman & Networking
   services.blueman.enable = true;
   services.resolved.enable = true;
 
-  # Power Management & Battery Monitoring
   services.upower.enable = true;
 
-  # Audio (PipeWire primary, PulseAudio explicitly disabled)
   services.pipewire = {
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
 
-    # Prevents the mod.x11-bell SIGSEGV crash when Bluetooth connects or Xwayland resets
     extraConfig.pipewire = {
       "99-disable-bell" = {
         "context.properties" = {
@@ -190,7 +178,6 @@
   };
   services.pulseaudio.enable = false;
 
-  # Default Shell & User Groups
   users.defaultUserShell = pkgs.zsh;
   users.users.nuser = {
     shell = pkgs.zsh;
@@ -204,10 +191,8 @@
     }];
   };
 
-  # Prevent Twingate from auto-starting on boot or rebuilds
   systemd.services.twingate.wantedBy = lib.mkForce [ ];
 
-  # Secure /boot Permissions
   fileSystems."/boot".options = lib.mkForce [ "fmask=0077" "dmask=0077" ];
 
   networking.hostName = "nixos-nuser";
@@ -215,20 +200,21 @@
 
   time.timeZone = "Europe/Riga";
 
-  # Security & Key Agents
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
   services.gnome.gcr-ssh-agent.enable = false;
 
+  # NEW: keep login keyring encrypted with the current password whenever
+  # `passwd` is used — prevents Brave/foot/keyring asking for the OLD password
+  security.pam.services.passwd.enableGnomeKeyring = true;
+
   programs.ssh.startAgent = true;
 
-  # GPG Agent with Pinentry
   programs.gnupg.agent = {
     enable = true;
     pinentryPackage = pkgs.pinentry-curses;
   };
 
-  # System Packages
   environment.systemPackages = with pkgs; [
     brave
     tree
@@ -262,15 +248,19 @@
     gnupg
     terraform-docs
     argo-workflows
+    seahorse
   ];
 
-  fonts.packages = with pkgs; [
-    font-awesome_4
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.iosevka
-    nerd-fonts.hack
-    font-awesome
-  ];
+  fonts = {
+    packages = with pkgs; [
+      font-awesome_4
+      nerd-fonts.jetbrains-mono
+      nerd-fonts.iosevka
+      nerd-fonts.hack
+      nerd-fonts.caskaydia-mono   # Cascadia Mono Nerd Font (Win11 Terminal look)
+      font-awesome
+    ];
+  };
 
   system.stateVersion = "26.05";
 }
