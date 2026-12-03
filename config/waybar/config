@@ -1,9 +1,8 @@
 {
-    "layer": "top", // Waybar at top layer
-    "position": "bottom", // Waybar at the bottom of your screen
-    "height": 23, // Waybar height
-    "spacing": 4,    // "width": 1366, // Waybar width
-    // Choose the order of the modules
+    "layer": "top",
+    "position": "bottom",
+    "height": 23,
+    "spacing": 0,
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["sway/window"],
     "modules-right": [
@@ -30,14 +29,11 @@
             "4:work": "",
             "5:music": "",
             "6:docs": "",
-            "urgent": "",
-            // "focused": "",
-            // "default": ""
+            "urgent": ""
         }
     },
     "custom/kubernetes": {
         "format": "{}",
-        //"max-length": 15,
         "interval": 5,
         "exec": "$HOME/.config/waybar/scripts/current_context.sh 2> /dev/null",
         "return-type": "json"
@@ -45,17 +41,16 @@
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
-            "activated": " ",
-            "deactivated": " "
+            "activated": "",
+            "deactivated": ""
         },
-        "start-activated" : true
+        "start-activated": true
     },
     "sway/mode": {
-        "format": "<span style=\"italic\">{}</span>"
+        "format": "<span style='italic'>{}</span>"
     },
     "tray": {
-        // "icon-size": 21,
-        "spacing": 4
+        "spacing": 3
     },
     "clock": {
         "format-alt": "{:%Y-%m-%d}"
@@ -69,22 +64,18 @@
     "battery": {
         "bat": "BAT0",
         "states": {
-            // "good": 95,
             "warning": 30,
             "critical": 15
         },
         "format": "{capacity}% {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
         "format-icons": ["", "", "", "", ""]
     },
     "network": {
-        "format-wifi": "{essid} ({signalStrength}%)  ",
-        "format-ethernet": "{ifname}: {ipaddr}/{cidr}  ",
-        "format-disconnected": "Disconnected ⚠ ",
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ifname}: {ipaddr}/{cidr} ",
+        "format-disconnected": "Disconnected ⚠"
     },
     "pulseaudio": {
-        //"scroll-step": 1,
         "format": "{volume}% {icon}",
         "format-bluetooth": "{volume}% {icon}",
         "format-muted": "{volume}% 🔇",
@@ -99,19 +90,18 @@
         },
         "on-click": "pwvucontrol",
         "on-click-right": "~/.config/sway/scripts/toggle-mute.sh"
-
     },
     "bluetooth": {
         "format": "",
         "format-disabled": "󰂲",
         "format-off": "󰂲",
         "format-on": "",
-        "format-connected": "  {num_connections}",
+        "format-connected": " {num_connections}",
         "tooltip-format": "{controller_alias}: {status}",
         "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
         "on-click": "blueman-manager"
-   },
-   "custom/wlsunset": {
+    },
+    "custom/wlsunset": {
         "format": "{}",
         "interval": 1,
         "exec": "~/.config/waybar/scripts/wlsunset_status.sh",

@@ -1,9 +1,11 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: "Ubuntu Nerd Font";
-    font-size: 14px;
+    font-family: "CaskaydiaMono Nerd Font Propo", sans-serif;
+    font-size: 15px;
     min-height: 0;
+    padding: 1;
+    margin: 0;
 }
 
 window#waybar {
@@ -13,67 +15,60 @@ window#waybar {
 
 #window {
     font-weight: normal;
-    font-family: "Ubuntu";
 }
-/*
-#workspaces {
-    padding: 0 5px;
-}
-*/
 
-
-/* Base container style */
+/* Compact Kubernetes pill */
 #custom-kubernetes {
-    padding: 2px 10px;
-    margin: 3px 4px;
-    border-radius: 10px;
+    padding: 1px 6px;
+    margin: 3px 3px 3px 0;
+    border-radius: 8px;
     font-weight: bold;
 }
 
 #custom-kubernetes.test {
-    background-color: rgba(166, 227, 161, 0.15); /* Soft mint tint */
-    color: #a6e3a1;                              /* Bright green text */
+    background-color: rgba(166, 227, 161, 0.15);
+    color: #a6e3a1;
     border: 1px solid rgba(166, 227, 161, 0.3);
 }
 
 #custom-kubernetes.build {
-    background-color: rgba(203, 166, 247, 0.15); /* Soft lavender tint */
-    color: #cba6f7;                              /* Bright purple text */
+    background-color: rgba(203, 166, 247, 0.15);
+    color: #cba6f7;
     border: 1px solid rgba(203, 166, 247, 0.3);
 }
 
 #custom-kubernetes.office {
-    background-color: rgba(250, 179, 135, 0.15); /* Soft peach tint */
-    color: #fab387;                              /* Bright gold/peach text */
+    background-color: rgba(250, 179, 135, 0.15);
+    color: #fab387;
     border: 1px solid rgba(250, 179, 135, 0.3);
 }
 
 #custom-kubernetes.monitoring {
-    background-color: rgba(137, 220, 235, 0.15); /* Soft sky tint */
-    color: #89dceb;                               /* Bright sky blue text */
+    background-color: rgba(137, 220, 235, 0.15);
+    color: #89dceb;
     border: 1px solid rgba(137, 220, 235, 0.3);
 }
 
 #custom-kubernetes.prod {
-    border-radius: 10px;
-    padding: 2px 10px;
-    margin: 3px 4px;
+    border-radius: 8px;
+    padding: 1px 6px;
+    margin: 3px 3px 3px 0;
     font-weight: bold;
     animation: pureRedPulse 2.5s infinite ease-in-out;
 }
 
 @keyframes pureRedPulse {
     0% {
-        background-color: rgba(243, 139, 168, 0.2);  /* Translucent Rose-Red */
-        color: #f38ba8;                               /* Soft Red Text */
+        background-color: rgba(243, 139, 168, 0.2);
+        color: #f38ba8;
         border: 1px solid rgba(243, 139, 168, 0.4);
         box-shadow: 0 0 4px rgba(243, 139, 168, 0.2);
     }
     50% {
-        background-color: rgba(255, 40, 70, 0.45);   /* Vivid Red Tint */
-        color: #ff3355;                               /* Bright Neon Red Text */
+        background-color: rgba(255, 40, 70, 0.45);
+        color: #ff3355;
         border: 1px solid rgba(255, 51, 85, 0.9);
-        box-shadow: 0 0 14px rgba(255, 40, 70, 0.7); /* Glowing Red aura */
+        box-shadow: 0 0 14px rgba(255, 40, 70, 0.7);
     }
     100% {
         background-color: rgba(243, 139, 168, 0.2);
@@ -84,7 +79,7 @@ window#waybar {
 }
 
 #workspaces button {
-    padding: 0 5px;
+    padding: 0 4px;
     background: transparent;
     color: white;
     border-top: 2px solid transparent;
@@ -98,66 +93,51 @@ window#waybar {
 #mode {
     background: #64727D;
     border-bottom: 3px solid white;
+    padding: 0 4px;
 }
 
-#clock, #battery, #cpu, #memory, #network, #pulseaudio, #custom-spotify, #tray, #mode {
+/* Override Waybar's default GTK widget padding across right modules */
+window#waybar .modules-right widget > * {
     padding: 0 3px;
-    margin: 0 2px;
+    margin: 0;
+}
+
+#idle_inhibitor {
+    padding: 0 3px;
+    min-width: 14px;
+}
+
+#bluetooth {
+    padding: 0 2px;
 }
 
 #clock {
     font-weight: bold;
+    padding-left: 4px;
+    padding-right: 4px;
 }
 
-#battery {
+/* Light green when charging or plugged in */
+#battery.charging,
+#battery.plugged {
+    color: #a6e3a1;
 }
 
-#battery icon {
-    color: red;
-}
-
-#battery.charging {
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: black;
-    }
-}
-
+/* Warm yellow at 30% warning while discharging */
 #battery.warning:not(.charging) {
-    color: white;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+    color: #f9e2af;
 }
 
-#cpu {
-}
-
-#memory {
-}
-
-#network {
+/* Light orange at 15% critical while discharging */
+#battery.critical:not(.charging) {
+    color: #fab387;
+    font-weight: bold;
 }
 
 #network.disconnected {
     background: #f53c3c;
 }
 
-#pulseaudio {
-}
-
-#pulseaudio.muted {
-}
-
 #custom-spotify {
     color: rgb(102, 220, 105);
 }
-
-#tray {
-}
-
